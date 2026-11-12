@@ -25,12 +25,37 @@
 }
 
 .blog-diagram-card {
+  --sketch-bg: #fcfbf7;
+  --sketch-dot: #e2dfd5;
+  --sketch-border: #dcd8cc;
+  --sketch-ink: #1e1e1e;
+  --sketch-muted: #646b78;
+  --sketch-blue: #1971c2;
+  --sketch-blue-fill: rgba(165, 216, 255, 0.50);
+  --sketch-teal: #0ca678;
+  --sketch-teal-fill: rgba(150, 242, 215, 0.50);
+  --sketch-red: #e03131;
+  --sketch-red-fill: rgba(255, 201, 201, 0.55);
+  --sketch-amber: #e67700;
+  --sketch-amber-fill: rgba(255, 236, 153, 0.60);
+
   width: 100%;
   margin: 30px 0;
-  background: #181c24;
-  border-radius: 10px;
-  border: 1px solid #2b3240;
+  padding: 6px 4px;
+  background-color: var(--sketch-bg);
+  background-image: radial-gradient(var(--sketch-dot) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-radius: 12px;
+  border: 1.5px solid var(--sketch-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   overflow: hidden;
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    font-family: 'Shantell Sans', 'Bradley Hand', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
+  }
 }
 
 @media (min-width: 1024px) {

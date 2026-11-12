@@ -96,7 +96,7 @@ When the same agent writes both the feature and the unit tests in one sitting, g
 
 #### 4. Put an Interrupt Firewall Between Silicon Time and Human Time
 
-Let your agents run in parallel on silicon time while keeping your own attention single-threaded on human time. My personal assistant agent filters interrupts across three tiers (shown in the bottom bar above):
+Let your agents run in parallel on silicon time while keeping your own attention single-threaded on human time. My personal assistant agent filters interrupts across three tiers:
 
 * **Tier 1 (Silent Sandbox Auto-Fix):** Build errors, lint violations, and failed hooks resolve inside the isolated sandbox with zero notifications.
 * **Tier 2 (Batched Digests via Messaging App or Email):** Completed milestones and non-urgent product questions queue into async digests so I can review them slowly in one dedicated sitting.
