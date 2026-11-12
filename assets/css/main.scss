@@ -6,3 +6,41 @@
 
 @import "minimal-mistakes/skins/dark";
 @import "minimal-mistakes";
+
+.theme__toggle {
+  margin-left: 1rem;
+  margin-right: 1rem;
+  height: 2rem;
+  border: 0;
+  outline: none;
+  color: $primary-color;
+  background-color: transparent;
+  cursor: pointer;
+  -webkit-transition: 0.2s;
+  transition: 0.2s;
+
+  &:hover {
+    color: mix(#000, $primary-color, 25%);
+  }
+}
+
+.blog-diagram-card {
+  width: 100%;
+  margin: 30px 0;
+  background: #181c24;
+  border-radius: 10px;
+  border: 1px solid #2b3240;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .blog-diagram-card {
+    width: 120%;
+    margin-left: -10%;
+  }
+
+  .blog-diagram-card--wide {
+    width: 124%;
+    margin-left: -12%;
+  }
+}

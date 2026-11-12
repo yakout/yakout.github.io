@@ -18,6 +18,9 @@
             </li>
           {%- endfor -%}
         </ul>
+        <button id="theme-toggle" class="theme__toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <i id="theme-toggle-icon" class="fas fa-sun" aria-hidden="true"></i>
+        </button>
         {% if site.search == true %}
         <button class="search__toggle" type="button">
           <span class="visually-hidden">{{ site.data.ui-text[site.locale].search_label | default: "Toggle search" }}</span>
@@ -35,3 +38,42 @@
     </div>
   </div>
 </div>
+<script>
+  (function() {
+    var toggleBtn = document.getElementById('theme-toggle');
+    var toggleIcon = document.getElementById('theme-toggle-icon');
+    var darkCss = document.getElementById('theme-dark-css');
+    var lightCss = document.getElementById('theme-light-css');
+
+    function applyThemeUI(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        if (lightCss) lightCss.media = 'all';
+        if (darkCss) darkCss.media = 'not all';
+        if (toggleIcon) {
+          toggleIcon.classList.remove('fa-sun');
+          toggleIcon.classList.add('fa-moon');
+        }
+      } else {
+        if (darkCss) darkCss.media = 'all';
+        if (lightCss) lightCss.media = 'not all';
+        if (toggleIcon) {
+          toggleIcon.classList.remove('fa-moon');
+          toggleIcon.classList.add('fa-sun');
+        }
+      }
+    }
+
+    var currentTheme = localStorage.getItem('theme') || 'dark';
+    applyThemeUI(currentTheme);
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function() {
+        var active = document.documentElement.getAttribute('data-theme') || 'dark';
+        var next = active === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyThemeUI(next);
+      });
+    }
+  })();
+</script>

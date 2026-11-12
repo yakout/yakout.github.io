@@ -35,7 +35,18 @@
 </script>
 
 <!-- For all browsers -->
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+<link rel="stylesheet" id="theme-dark-css" href="{{ '/assets/css/main.css' | relative_url }}" media="all">
+<link rel="stylesheet" id="theme-light-css" href="{{ '/assets/css/light.css' | relative_url }}" media="not all">
+<script>
+  (function() {
+    var savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    if (savedTheme === 'light') {
+      document.getElementById('theme-light-css').media = 'all';
+      document.getElementById('theme-dark-css').media = 'not all';
+    }
+  })();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css">
 
 <!--[if IE]>
