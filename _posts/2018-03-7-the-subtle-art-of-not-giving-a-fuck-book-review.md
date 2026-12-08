@@ -1,5 +1,6 @@
 ---
 title:  "The Subtle Art Of Not Giving A Fuck"
+published: false
 last_modified_at: 2018-03-7T10:52:04-04:00
 categories:
   - books
